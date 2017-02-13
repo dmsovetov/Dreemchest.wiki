@@ -36,4 +36,16 @@ Dreemchest command line tool requires the following environment variables to be 
 Optionaly, these two variables should be set to build for Android and/or HTML5:
 
 * `DREEMCHEST_ANDROID` should point to an Android SDK home directory
-* `DREEMCHEST_EMSCRIPTEN` should point to an %EMSCRIPTEN%/emscripten/<version> directory
+* `DREEMCHEST_EMSCRIPTEN` should point to an $EMSCRIPTEN/emscripten/<version> directory
+
+Make sure to put the `DREEMCHEST_HOME` variable to your PATH to be able to invoke the Dreemchest command line tool.
+
+## Bootstrapping your working copy
+The last one thing left is to build third party libraries and generate Xcode or Visual Studio project. This is done automatically by a Dreemchest command line tool, just run this command in your terminal/shell:
+```bash
+dreemchest bootstrap
+```
+All prebuilt third party libraries are located in $DREEMCHEST_HOME/Build/Dependencies/<platform> directory.
+This command will also build and install engine binaries to $DREEMCHEST_HOME/Build.
+
+_Note: you can skip engine build process with the `--no-build` option_
