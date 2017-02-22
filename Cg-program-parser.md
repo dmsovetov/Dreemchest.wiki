@@ -1,0 +1,164 @@
+## Why to parse Cg?
+Shader language is platform dependent and to overcome this issue an intermediate shader language should be used. Cg is a high-level shading language developed by Nvidia for programming vertex and pixel shaders. Shader parser takes a Cg program source code as an input and outputs an AST that represents program code. A resulting AST can be used for shader validation and platform-specific shader code generation.
+
+## An AST overview
+
+AST is built from the following list of nodes:
+- **Program** is a root node of a produced AST that contains a list of **Declaration** nodes
+- **Declaration** is building block of a **Program**
+- **Structure** defines a structure declaration
+- **Function** defines a function declaration
+- **Variable** defines a variable declaration or a structure field
+- **Type** stores a type info of a **Variable** or a function return type
+- **Semantic** defines an input semantic for a **Variable**
+- **Statement** is a building block of a function body
+- **Expression** is a mathematical expression
+- **Operator** is a building block of expression
+- **Term** is used by **Expression** node or by an **Operator**
+- **Identifier** defines a variable, structure or function name
+- **Constant** is a numeric constant value
+
+## AST node definitions
+
+All nodes are subclasses of the abstract *Ast* class.
+
+---
+**Program** is a list of **Declaration** items:
+
+```cpp
+struct Program
+{
+    List<Declaration*> declarations;
+};
+```
+---
+**Declaration** is a **Structure**, **Function** or **Variable**:
+```cpp
+struct Structure : public Declaration
+{
+    ...
+};
+
+struct Function : public Declaration
+{
+    ...
+};
+
+struct Variable : public Declaration
+{
+    ...
+};
+```
+---
+**Variable** stores an **Identifier**, **Type**, optional **Semantic** and optional initializer **Expression**:
+```cpp
+struct Variable : public Declaration
+{
+    Identifier*  name;
+    Type*        type;
+    Semantic*    semantic;    // Can be a NULL pointer
+    Initializer* initializer; // Can be a NULL pointer
+};
+```
+---
+**Function** stores a return **Type**, an **Identifier**, list of **Variable** for arguments and a list of **Statement** for function body and optional output **Semantic**:
+```cpp
+struct Function : public Declaration
+{
+    Type*            type;
+    Identifier*      name;
+    List<Variable*>  arguments;
+    Statement*       body;      // Can be a NULL pointer for forward declarations.
+};
+```
+---
+**Structure** stores an **Identifier** and a list of **Variable** for each field:
+```cpp
+struct Structure : public Declaration
+{
+    Identifier*     name;
+    List<Variable*> fields;
+};
+```
+---
+**Type** stores a built-in type id and **Identifier**:
+```cpp
+struct Type : public Ast
+{
+    Identifier*      name;
+    BuiltInType      type;
+};
+```
+---
+**Statement** is a **Statement Block**, **Expression** or **Control statement**:
+```cpp
+struct StatementBlock : public Statement
+{
+    ...
+};
+
+struct Expression : public Statement
+{
+    ...
+};
+
+struct ControlStatement : public Statement
+{
+    ...
+};
+```
+---
+**StatementBlock** is a list of **Statement** items:
+```cpp
+struct StatementBlock : public Statement
+{
+    List<Statement*>   statements;
+};
+```
+---
+**Expression** is a base class for **Operator** and **Term**:
+```cpp
+struct Expression : public Statement
+{
+    ...
+};
+```
+---
+**Operator** stores an operation type and one or two **Expression** items (for unary and binary operators):
+```cpp
+struct Operator : public Expression
+{
+    OperatorType type;
+    Expression*  lhs;
+    Expression*  rhs; // Can be a NULL pointer for unary operators.
+};
+```
+---
+**Term** is an **Identifier** or a **Constant**:
+```cpp
+struct Identifier : public Term
+{
+    ...
+};
+
+struct Constant : public Term
+{
+    ...
+};
+```
+---
+**Identifier** stores text:
+```cpp
+struct Identifier : public Term
+{
+    String   text;
+};
+```
+---
+**Constant** stores text:
+```cpp
+struct Constant : public Term
+{
+    String    text;
+};
+```
