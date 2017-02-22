@@ -116,7 +116,7 @@ struct StatementBlock : public Statement
 };
 ```
 ---
-**Expression** is a base class for **Operator** and **Term**:
+**Expression** can be an **Operator**, a **ConstantTerm**, a **VariableTerm** or a **FunctionCall**:
 ```cpp
 struct Expression : public Statement
 {
@@ -136,12 +136,12 @@ struct Operator : public Expression
 ---
 **Term** is an **Identifier** or a **Constant**:
 ```cpp
-struct Identifier : public Term
+struct ConstantTerm : public Expression
 {
     ...
 };
 
-struct Constant : public Term
+struct VariableTerm : public Term
 {
     ...
 };
