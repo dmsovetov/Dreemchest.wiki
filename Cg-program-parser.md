@@ -12,7 +12,7 @@ AST is built from the following list of nodes:
 - **Type** stores a type info of a **Variable** or a function return type
 - **Semantic** defines an input semantic for a **Variable**
 - **Statement** is a building block of a function body
-- **Expression** is a mathematical expression
+- **Expression** is a mathematical expression, a single term or a function call.
 - **Operator** is a building block of expression
 - **Identifier** defines a variable, structure or function name
 - **ConstantTerm** is an expression AST leaf node that points to a constant value.
