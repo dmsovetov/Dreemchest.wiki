@@ -4,17 +4,18 @@ Shader language is platform dependent and to overcome this issue an intermediate
 ## An AST overview
 
 AST is built from the following list of nodes:
-- **Program** is a root node of a produced AST that contains a list of **Declaration** nodes
-- **Declaration** is building block of a **Program**
-- **Structure** defines a structure declaration
-- **Function** defines a function declaration
-- **Variable** defines a variable declaration or a structure field
-- **Type** stores a type info of a **Variable** or a function return type
+- **Program** is a root node of a produced AST that contains a list of **Declaration** nodes.
+- **Declaration** is building block of a **Program**.
+- **Structure** defines a structure declaration.
+- **Function** defines a function declaration.
+- **Variable** defines a variable declaration or a structure field.
+- **Type** stores a type info of a **Variable** or a function return type.
 - **Semantic** defines an input semantic for a **Variable**
-- **Statement** is a building block of a function body
+- **Statement** is a building block of a function body.
 - **Expression** is a mathematical expression, a single term or a function call.
-- **Operator** is a building block of expression
-- **Identifier** defines a variable, structure or function name
+- **Operator** is a building block of expression.
+- **Identifier** defines a variable, structure or function name.
+- **FunctionCall** defines a function call used by an expression.
 - **ConstantTerm** is an expression AST leaf node that points to a constant value.
 - **VariableTerm** is an expression AST leaf node that points to a variable.
 
