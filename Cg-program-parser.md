@@ -11,7 +11,7 @@ AST is built from the following list of nodes:
 - **Variable** defines a variable declaration or a structure field.
 - **Type** stores a type info of a **Variable** or a function return type.
 - **Semantic** defines an input semantic for a **Variable**
-- **Statement** is a building block of a function body.
+- **Statement** is a building block of a function body. Statement is an expression, if/else, while, for or a list of statements.
 - **Expression** is a mathematical expression, a single term or a function call.
 - **Operator** is a building block of expression.
 - **Identifier** defines a variable, structure or function name.
@@ -136,11 +136,13 @@ struct Operator : public Expression
 ```
 ---
  **FunctionCall** stores a function to be called an a list of arguments:
+```cpp
 struct FunctionCall : public Expression
 {
     Identifier*       function;
     List<Expression*> arguments;
 };
+```
 ---
 **ConstantTerm** and a **VariableTerm** are atomic building blocks of an expression statement:
 ```cpp
