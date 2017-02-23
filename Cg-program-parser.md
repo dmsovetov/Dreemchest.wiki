@@ -157,7 +157,7 @@ struct VariableTerm : public Expression
     Identifier*  identifier;
     Variable*    variable;   // Will be NULL for an rhs term of a member access
                              // operator, until the validation phase when an lhs
-                             // is known.
+                             // operand type is known.
 };
 ```
 ---
