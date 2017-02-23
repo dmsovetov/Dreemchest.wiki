@@ -86,7 +86,7 @@ struct Structure : public Declaration
 ```cpp
 struct Type : public Ast
 {
-    Identifier*      name;  // Can be a NULL pointer for built-in types.
+    Identifier*      name;
     BuiltInType      type;
 };
 ```
