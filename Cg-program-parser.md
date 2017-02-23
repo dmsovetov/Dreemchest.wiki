@@ -165,3 +165,6 @@ struct Identifier : public Ast
     String   text;
 };
 ```
+
+## Identifier resolution
+Function call and variable identifiers are resolved at a parse time. Member access identifier resolution is postponed to a validation phase.
