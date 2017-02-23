@@ -126,7 +126,7 @@ struct Expression : public Statement
 };
 ```
 ---
-**Operator** stores an operation type and one or two **Expression** items (for unary and binary operators). Expression type is evaluated from an operator type and operand types. Operator is always a constant expression except for a member operator `.`, for which the constantness is evaluated from an an rhs operand:
+**Operator** stores an operation type and one or two **Expression** items (for unary and binary operators). Expression type is evaluated from an operator type and operand types. Operator is always a constant expression except for a member operator `.`, for which the constantness is evaluated from an rhs operand:
 ```cpp
 struct Operator : public Expression
 {
