@@ -14,9 +14,9 @@ AST is built from the following list of nodes:
 - **Statement** is a building block of a function body
 - **Expression** is a mathematical expression
 - **Operator** is a building block of expression
-- **Term** is used by **Expression** node or by an **Operator**
 - **Identifier** defines a variable, structure or function name
-- **Constant** is a numeric constant value
+- **ConstantTerm** is an expression AST leaf node that points to a constant value.
+- **VariableTerm** is an expression AST leaf node that points to a variable.
 
 ## AST node definitions
 
@@ -26,7 +26,7 @@ All nodes are subclasses of the abstract *Ast* class.
 **Program** is a list of **Declaration** items:
 
 ```cpp
-struct Program
+struct Program : public Ast
 {
     List<Declaration*> declarations;
 };
@@ -134,14 +134,14 @@ struct Operator : public Expression
 };
 ```
 ---
-**Term** is an **Identifier** or a **Constant**:
+**ConstantTerm** and a **VariableTerm** are atomic building blocks of an expression statement:
 ```cpp
 struct ConstantTerm : public Expression
 {
     ...
 };
 
-struct VariableTerm : public Term
+struct VariableTerm : public Expression
 {
     ...
 };
@@ -149,7 +149,7 @@ struct VariableTerm : public Term
 ---
 **Identifier** stores text:
 ```cpp
-struct Identifier : public Term
+struct Identifier : public Ast
 {
     String   text;
 };
