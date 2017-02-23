@@ -134,7 +134,7 @@ struct Operator : public Expression
 };
 ```
 ---
-**ConstantTerm** and a **VariableTerm** are atomic building blocks of an expression statement:
+**ConstantTerm**, **VariableTerm** and a **FunctionCall** are atomic building blocks of an expression statement:
 ```cpp
 struct ConstantTerm : public Expression
 {
@@ -142,6 +142,11 @@ struct ConstantTerm : public Expression
 };
 
 struct VariableTerm : public Expression
+{
+    ...
+};
+
+struct FunctionCall : public Expression
 {
     ...
 };
