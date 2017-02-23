@@ -17,7 +17,7 @@ AST is built from the following list of nodes:
 - **Identifier** defines a variable, structure or function name.
 - **FunctionCall** defines a function call used by an expression.
 - **ConstantTerm** is an expression AST leaf node that points to a constant value.
-- **VariableTerm** is an expression AST leaf node that points to a variable.
+- **VariableTerm** is an expression AST leaf node that points to a variable or a member.
 
 ## AST node definitions
 
