@@ -85,7 +85,7 @@ struct Structure : public Declaration
 ```cpp
 struct Type : public Ast
 {
-    Identifier*      name;
+    Identifier*      name;  // Can be a NULL pointer for built-in types.
     BuiltInType      type;
 };
 ```
@@ -134,7 +134,14 @@ struct Operator : public Expression
 };
 ```
 ---
-**ConstantTerm**, **VariableTerm** and a **FunctionCall** are atomic building blocks of an expression statement:
+ **FunctionCall** stores a function to be called an a list of arguments:
+struct FunctionCall : public Expression
+{
+    Identifier*       function;
+    List<Expression*> arguments;
+};
+---
+**ConstantTerm** and a **VariableTerm** are atomic building blocks of an expression statement:
 ```cpp
 struct ConstantTerm : public Expression
 {
@@ -142,11 +149,6 @@ struct ConstantTerm : public Expression
 };
 
 struct VariableTerm : public Expression
-{
-    ...
-};
-
-struct FunctionCall : public Expression
 {
     ...
 };
