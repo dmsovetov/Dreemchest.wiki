@@ -117,11 +117,12 @@ struct StatementBlock : public Statement
 };
 ```
 ---
-**Expression** can be an **Operator**, a **ConstantTerm**, a **VariableTerm** or a **FunctionCall**:
+**Expression** can be an **Operator**, a **ConstantTerm**, a **VariableTerm** or a **FunctionCall**. Expression result type and a constantness are provided by a subclass:
 ```cpp
 struct Expression : public Statement
 {
-    ...
+    const Type*    type;    // Expression result data type.
+    bool           isConst;
 };
 ```
 ---
