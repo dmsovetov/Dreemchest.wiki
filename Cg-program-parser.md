@@ -165,11 +165,3 @@ struct Identifier : public Ast
     String   text;
 };
 ```
----
-**Constant** stores text:
-```cpp
-struct Constant : public Term
-{
-    String    text;
-};
-```
