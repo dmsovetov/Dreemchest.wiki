@@ -126,7 +126,7 @@ struct Expression : public Statement
 };
 ```
 ---
-**Operator** stores an operation type and one or two **Expression** items (for unary and binary operators):
+**Operator** stores an operation type and one or two **Expression** items (for unary and binary operators). Expression type is evaluated from an operator type and operand types. Operator is always a constant expression except for a member operator `.`, for which the constantness is evaluated from an an rhs operand:
 ```cpp
 struct Operator : public Expression
 {
@@ -145,7 +145,7 @@ struct FunctionCall : public Expression
 };
 ```
 ---
-**ConstantTerm** and a **VariableTerm** are atomic building blocks of an expression statement:
+**ConstantTerm** and a **VariableTerm** are atomic building blocks of an expression statement. Constant term is always a constant expression and expression type is the same as a constant value type. Variable term constantness and type are the same as variable being referred:
 ```cpp
 struct ConstantTerm : public Expression
 {
