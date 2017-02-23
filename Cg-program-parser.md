@@ -136,11 +136,11 @@ struct Operator : public Expression
 };
 ```
 ---
- **FunctionCall** stores a function to be called an a list of arguments:
+ **FunctionCall** stores a function to be called an a list of arguments. Expression type is evaluated from a function return type. Function call is always a constant expression:
 ```cpp
 struct FunctionCall : public Expression
 {
-    Identifier*       function;
+    Function*         function;  // An AST pointer of a function being called
     List<Expression*> arguments;
 };
 ```
