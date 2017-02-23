@@ -1,6 +1,7 @@
 ## What you’ll need
 * [Python 2.7+](https://www.python.org/downloads/)
 * [Git](https://git-scm.com/downloads)
+* [pyyaml](http://pyyaml.org/)
 * [CMake 3.4.3+](https://cmake.org/download/) [*]
 * [Emscripten 1.3.5](http://kripken.github.io/emscripten-site/docs/getting_started/downloads.html) is required to build for HTML5 [*]
 * [Android SDK](https://developer.android.com/sdk/index.html) is required to build for Android [*]
