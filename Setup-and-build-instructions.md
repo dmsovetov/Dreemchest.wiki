@@ -18,6 +18,8 @@ cd Dreemchest
 ```
 
 ## Configuring your environment with setup script
+_Make sure that Python interpretter is added to your environment path variable._
+
 Go into the directory where you the source resides and execute the following in your terminal/shell:
 ```bash
 python setup.py
