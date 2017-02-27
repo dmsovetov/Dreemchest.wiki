@@ -57,7 +57,7 @@ struct Variable : public Declaration
 {
     Identifier*  name;
     Type*        type;
-    Semantic*    semantic;    // Can be a NULL pointer
+    SemanticType semantic;
     Initializer* initializer; // Can be a NULL pointer
 };
 ```
@@ -68,6 +68,7 @@ struct Function : public Declaration
 {
     Type*            type;
     Identifier*      name;
+    SemanticType     semantic;
     List<Variable*>  arguments;
     Statement*       body;      // Can be a NULL pointer for forward declarations.
 };
